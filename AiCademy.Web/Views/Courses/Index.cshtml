@@ -1,0 +1,55 @@
+﻿@model List<AiCademy.Domain.Models.Course>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Courses</h1>
+
+<div class="container">
+    <div class="m-3">
+        <a class="btn btn-success" asp-controller="Courses" asp-action="Create">Cre<a href="c:\users\merlina\desktop\уиктп\aicademy-main\aicademy\aicademy.web\views\courses\index.cshtml">c:\users\merlina\desktop\уиктп\aicademy-main\aicademy\aicademy.web\views\courses\index.cshtml</a>ate new course</a>
+
+    </div>
+
+     @for(int i=0;i<Model.Count; i++)
+    {
+        var item = Model[i];
+        if(i % 3 == 0)
+        {
+            @:<div class="row">
+        }
+        <div class="col-3 m-4">
+
+            <div class="card" style="width: 18rem; height: 35rem">
+                <img class="card-img-top" src="#" alt="Card image cap">
+                <div class="card-body">
+                    <h5 class="card-title">@item.Title</h5>
+                    <p class="card-text">@item.Description</p>
+                    <h6>Duration: @item.Duration</h6>
+                </div>
+                <div class="card-footer">
+                   <td> 
+                 <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info">Details</a>  
+                 <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning">Edit</a>  
+                 <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Delete</a> 
+                 @if (User.Identity.IsAuthenticated) 
+  { 
+                 <form asp-action="AddCourseToUserList" method="post"> 
+                     <input type="hidden" name="id" value="@item.Id" />
+                     <button type="submit" class="btn btn-success">Enroll</button> 
+                </form> 
+  } 
+             </td> 
+                </div>
+
+            </div>
+        </div>
+
+        if(i % 3 == 2)
+        {
+            @:</div>
+        }
+    }
+</div>
